@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Suhani ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Cormorant Garamond (romantic display) + DM Sans (premium sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LOADING SCREEN                                   -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-heart">❤️</div>
+      <p class="loader-text">Loading Love for Suhani...</p>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- CANVAS: Starry Night + Particle Background      -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- FLOATING HEARTS CONTAINER (mouse-move layer)   -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="floating-hearts-container"></div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- CONFETTI CONTAINER                              -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="confetti-container"></div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LOVE LETTER POPUP OVERLAY                       -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="love-letter-overlay" class="hidden">
+    <div class="love-letter-card">
+      <button class="close-letter" id="close-letter">✕</button>
+      <div class="letter-header">
+        <span class="letter-rose">🌹</span>
+        <h2>A Letter From My Heart</h2>
+        <span class="letter-rose">🌹</span>
+      </div>
+      <div class="letter-body">
+        <p>My Dearest Suhani,</p>
+        <p>
+          Every single day I spend with you feels like a beautiful dream I never want to wake from.
+          Your laughter is my favourite sound, your smile — my favourite sight, and your love —
+          the greatest gift this universe has ever given me.
+        </p>
+        <p>
+          On this special day, I want you to know that you are not just my girlfriend.
+          You are my home, my peace, my adventure, and my forever.
+          Thank you for choosing me, for loving me, and for making ordinary moments feel extraordinary.
+        </p>
+        <p>
+          Happy Birthday, my love. May every wish you hold close come true, and may you always
+          know just how deeply, endlessly, and completely you are loved.
+        </p>
+        <p class="letter-sign">Forever yours, with all my heart ❤️</p>
+      </div>
+      <div class="letter-petals">🌸 🌸 🌸</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SURPRISE OVERLAY                                -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="surprise-overlay" class="hidden">
+    <div class="surprise-content">
+      <div class="surprise-hearts-rain" id="surprise-hearts-rain"></div>
+      <p class="surprise-message">
+        Suhani, you are my today, tomorrow, and forever ❤️
+      </p>
+      <button class="btn-glow" id="close-surprise">Close ✕</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- MAIN CONTENT WRAPPER                            -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <main id="main-content" class="hidden">
+
+    <!-- ───────────────────────────────────────────── -->
+    <!-- SECTION 1 — HERO                              -->
+    <!-- ───────────────────────────────────────────── -->
+    <section id="hero">
+      <div class="hero-inner">
+        <p class="hero-tag animate-fade-in">🌙 A Day Made Just for You</p>
+        <h1 class="hero-title animate-fade-in delay-1">
+          Happy Birthday<br /><span class="name-glow">Suhani</span> ❤️
+        </h1>
+        <p class="hero-subtitle animate-fade-in delay-2">
+          You are the most beautiful part of my life
+        </p>
+        <div class="hero-buttons animate-fade-in delay-3">
+          <button class="btn-glow" id="open-letter-btn">
+            Open My Heart 💌
+          </button>
+          <button class="btn-outline" id="surprise-btn">
+            ✨ Click for Magic
+          </button>
+        </div>
+      </div>
+      <!-- Scroll indicator -->
+      <div class="scroll-hint">
+        <span>Scroll to explore</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────── -->
+    <!-- SECTION 2 — COUNTDOWN                         -->
+    <!-- ───────────────────────────────────────────── -->
+    <section id="countdown-section" class="section-wrap">
+      <div class="section-label">⏳ The Clock of Love</div>
+      <h2 class="section-title">Her Special Day</h2>
+      <p class="section-sub" id="countdown-status">4th April — A date etched in my heart forever</p>
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="countdown-cell glass-card">
+          <span class="count-num" id="count-days">00</span>
+          <span class="count-label">Days</span>
+        </div>
+        <div class="countdown-cell glass-card">
+          <span class="count-num" id="count-hours">00</span>
+          <span class="count-label">Hours</span>
+        </div>
+        <div class="countdown-cell glass-card">
+          <span class="count-num" id="count-mins">00</span>
+          <span class="count-label">Minutes</span>
+        </div>
+        <div class="countdown-cell glass-card">
+          <span class="count-num" id="count-secs">00</span>
+          <span class="count-label">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────── -->
+    <!-- SECTION 3 — TYPEWRITER LOVE MESSAGE           -->
+    <!-- ───────────────────────────────────────────── -->
+    <section id="typewriter-section" class="section-wrap">
+      <div class="section-label">💬 Words From the Soul</div>
+      <h2 class="section-title">What My Heart Says</h2>
+      <div class="typewriter-glass glass-card">
+        <p class="typewriter-quote">"<span id="typewriter-text"></span><span class="cursor">|</span>"</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────── -->
+    <!-- SECTION 4 — MEMORY GALLERY                    -->
+    <!-- ───────────────────────────────────────────── -->
+    <section id="gallery-section" class="section-wrap">
+      <div class="section-label">📸 Our Story</div>
+      <h2 class="section-title">Our Beautiful Memories</h2>
+      <p class="section-sub">Replace these placeholders with your favourite photos together 💕</p>
+      <div class="gallery-grid">
+        <!-- Each card has a gradient placeholder — swap src="..." with real photo URLs -->
+        <div class="gallery-card glass-card" data-label="Our First Day 🌅">
+          <div class="gallery-img placeholder-1">
+            <span class="gallery-icon">📷</span>
+          </div>
+          <p class="gallery-cap">Our First Day Together</p>
+        </div>
+        <div class="gallery-card glass-card gallery-card--big" data-label="Perfect Moments ✨">
+          <div class="gallery-img placeholder-2">
+            <span class="gallery-icon">💫</span>
+          </div>
+          <p class="gallery-cap">The Moments I Treasure Most</p>
+        </div>
+        <div class="gallery-card glass-card" data-label="Laughing Together 😄">
+          <div class="gallery-img placeholder-3">
+            <span class="gallery-icon">😄</span>
+          </div>
+          <p class="gallery-cap">When You Make Me Laugh</p>
+        </div>
+        <div class="gallery-card glass-card" data-label="Hand in Hand 🤝">
+          <div class="gallery-img placeholder-4">
+            <span class="gallery-icon">🤝</span>
+          </div>
+          <p class="gallery-cap">Hand in Hand, Always</p>
+        </div>
+        <div class="gallery-card glass-card gallery-card--big" data-label="Our Adventure 🌍">
+          <div class="gallery-img placeholder-5">
+            <span class="gallery-icon">🌍</span>
+          </div>
+          <p class="gallery-cap">Our Little Adventures</p>
+        </div>
+        <div class="gallery-card glass-card" data-label="You & Me 💑">
+          <div class="gallery-img placeholder-6">
+            <span class="gallery-icon">💑</span>
+          </div>
+          <p class="gallery-cap">Just You & Me</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────── -->
+    <!-- SECTION 5 — REASONS I LOVE YOU               -->
+    <!-- ───────────────────────────────────────────── -->
+    <section id="reasons-section" class="section-wrap">
+      <div class="section-label">💖 Infinite Reasons</div>
+      <h2 class="section-title">Why I Love You</h2>
+      <p class="section-sub">Just a few of the thousand reasons...</p>
+      <div class="reasons-grid" id="reasons-grid">
+        <!-- Populated by script.js -->
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────── -->
+    <!-- SECTION 6 — INTERACTIVE CAKE                  -->
+    <!-- ───────────────────────────────────────────── -->
+    <section id="cake-section" class="section-wrap">
+      <div class="section-label">🎂 Make a Wish</div>
+      <h2 class="section-title">Blow Out the Candles</h2>
+      <p class="section-sub" id="cake-instruction">Click on the cake to blow out the candles & burst some confetti! 🎉</p>
+      <div class="cake-wrap" id="cake-wrap" role="button" tabindex="0" aria-label="Birthday cake, click to blow out candles">
+        <div class="cake-candles" id="cake-candles">
+          <div class="candle"><div class="flame" id="flame-1"></div></div>
+          <div class="candle"><div class="flame" id="flame-2"></div></div>
+          <div class="candle"><div class="flame" id="flame-3"></div></div>
+          <div class="candle"><div class="flame" id="flame-4"></div></div>
+          <div class="candle"><div class="flame" id="flame-5"></div></div>
+        </div>
+        <div class="cake-body">
+          <div class="cake-top layer">
+            <div class="frosting"></div>
+            <span class="cake-text">Suhani</span>
+          </div>
+          <div class="cake-mid layer"></div>
+          <div class="cake-bot layer"></div>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────── -->
+    <!-- SECTION 7 — MUSIC PLAYER                      -->
+    <!-- ───────────────────────────────────────────── -->
+    <section id="music-section" class="section-wrap">
+      <div class="section-label">🎵 Our Soundtrack</div>
+      <h2 class="section-title">Our Song</h2>
+      <p class="section-sub">The melody that reminds me of you, always 🎶</p>
+      <div class="music-player glass-card">
+        <div class="album-art">
+          <div class="vinyl-disc" id="vinyl">
+            <div class="vinyl-center">❤️</div>
+          </div>
+        </div>
+        <div class="player-info">
+          <p class="song-title">Our Favourite Song</p>
+          <p class="song-artist">— For Suhani, with Love 💕</p>
+          <!-- Replace the src below with an actual audio file URL or relative path -->
+          <audio id="audio-player" loop>
+            <source src="your-song.mp3" type="audio/mpeg" />
+          </audio>
+          <div class="player-controls">
+            <button class="ctrl-btn" id="prev-btn" title="Previous">⏮</button>
+            <button class="ctrl-btn play-btn" id="play-btn" title="Play/Pause">▶</button>
+            <button class="ctrl-btn" id="next-btn" title="Next">⏭</button>
+          </div>
+          <div class="volume-wrap">
+            <span>🔈</span>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.6" />
+            <span>🔊</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar" id="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <p class="player-note">🎵 Add your song file as <code>your-song.mp3</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────── -->
+    <!-- SECTION 8 — FOOTER                            -->
+    <!-- ───────────────────────────────────────────── -->
+    <footer id="footer">
+      <div class="footer-glow"></div>
+      <div class="footer-stars">✦ ✧ ✦ ✧ ✦</div>
+      <p class="footer-text">Made with Endless Love for</p>
+      <p class="footer-name">Suhani</p>
+      <div class="heart-pulse">❤️</div>
+      <p class="footer-date">4th April — Always & Forever 🌙</p>
+    </footer>
+
+  </main><!-- /main-content -->
+
+  <script src="script.js"></script>
+</body>
+</html>
